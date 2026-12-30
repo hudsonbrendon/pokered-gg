@@ -1,0 +1,6 @@
+ref/
+rom/
+gen/
+build/
+__pycache__/
+vrefs.txt
