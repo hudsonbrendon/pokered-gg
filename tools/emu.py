@@ -2,11 +2,12 @@
 """Headless libretro runner. Core('gg') = the port, Core('gb') = the original game.
 CLI: tools/emu.py gg|gb "SCRIPT" sheet.png [columns]   SCRIPT: "300 a4 60 s: down8 ..."
   N = run N frames; <button>[N] = hold N frames (default 4) then 4 released; s: = screenshot"""
-import ctypes as C, pathlib, struct, sys, tempfile, zlib
+import ctypes as C, os, pathlib, struct, sys, tempfile, zlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 BTN = dict(b=0, select=2, start=3, up=4, down=5, left=6, right=7, a=8)
-DEF = {'gg': ('gearsystem', 'build/pokered.gg', 'build/pokered.sym'), 'gb': ('gambatte', 'ref/pokered/pokered.gbc', 'ref/pokered/pokered.sym'),
-       'gpgx': ('genesis_plus_gx', 'build/pokered.gg', 'build/pokered.sym')}
+GAME = os.environ.get('GAME', 'red')
+DEF = {'gg': ('gearsystem', f'build/poke{GAME}.gg', f'build/poke{GAME}.sym'), 'gb': ('gambatte', f'ref/pokered/poke{GAME}.gbc', f'ref/pokered/poke{GAME}.sym'),
+       'gpgx': ('genesis_plus_gx', f'build/poke{GAME}.gg', f'build/poke{GAME}.sym')}
 
 class Info(C.Structure): _fields_ = [('path', C.c_char_p), ('data', C.c_void_p), ('size', C.c_size_t), ('meta', C.c_char_p)]
 class Var(C.Structure): _fields_ = [('key', C.c_char_p), ('value', C.c_char_p)]

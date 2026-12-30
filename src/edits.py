@@ -1,7 +1,7 @@
 """Line edits of the disassembly: (file, old, new[, expected count]).
 
 `old` is a text, or (first line, number of lines, hash) for a longer passage. In `new`, `;= 2-5` keeps lines 2 to 5 of it."""
-import re, sys, pathlib
+import os, re, sys, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT/'src'))
 import colors
@@ -199,7 +199,7 @@ def transform(files):
     files['gg/color_data.asm'] = colors.assembly(ROOT/'ref/pokered')
     # VRAM labels become constants: VRAM is not in the CPU's address space
     sym = {}
-    for l in (ROOT/'ref/pokered/pokered.sym').read_text().split('\n'):
+    for l in (ROOT/f"ref/pokered/poke{os.environ.get('GAME', 'red')}.sym").read_text().split('\n'):
         m = re.match(r'00:([89][0-9a-f]{3}) (v\w+)$', l)
         if m: sym[m[2]] = m[1]
     files['gg/vram.asm'] = ''.join(f'DEF {k} EQU ${v}\n' for k, v in sym.items())

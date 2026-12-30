@@ -13,7 +13,7 @@ class Strict(Tester):
     def __init__(self, seed=1):
         rom, self.stub, self.old = testrom('gg', False)
         self.kind = 'gg'; self.late = []; self.shots = []; self.frame = 0; self.keys = set(); self.fast = collections.Counter(); self.bad = collections.Counter()
-        self.sym = {q[1]: (int(q[0][:2], 16), int(q[0][3:], 16)) for q in (l.split(' ') for l in (ROOT/'build/pokered.sym').read_text().split('\n')) if len(q) == 2 and q[0][2:3] == ':'}
+        self.sym = {q[1]: (int(q[0][:2], 16), int(q[0][3:], 16)) for q in (l.split(' ') for l in (ROOT/f'build/poke{GAME}.sym').read_text().split('\n')) if len(q) == 2 and q[0][2:3] == ':'}
         self.rom = rom.read_bytes(); rnd = random.Random(seed).randbytes
         self.m = m = z80.Z80Machine(); self.mem = m.memory; self.mem[0xc000:0x10000] = rnd(0x2000)*2
         self.vram = bytearray(rnd(0x4000)); self.cram = bytearray(rnd(64)); self.reg = bytearray(16); self.sram = bytearray(rnd(0x4000)); self.fram = False

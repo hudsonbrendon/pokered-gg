@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""ref/pokered + src/ -> build/pokered.gg. Usage: tools/build.py [--ref DIR]"""
-import re, subprocess, sys, pathlib, concurrent.futures as cf
+"""ref/pokered + src/ -> build/pokered.gg. Usage: [GAME=blue] tools/build.py"""
+import os, re, subprocess, sys, pathlib, concurrent.futures as cf
+GAME = os.environ.get('GAME', 'red')
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 REF, GEN, OUT, RGB = ROOT/'ref/pokered', ROOT/'gen', ROOT/'build', ROOT/'ref/rgbds'
 OBJS = ['audio', 'home', 'main', 'maps', 'ram', 'text', 'gfx/pics', 'gfx/sprites', 'gfx/tilesets', 'gg/home2']
@@ -56,7 +57,7 @@ def make_pictures():
     return txt
 
 def assemble(o):
-    r = subprocess.run([RGB/'rgbasm', '-Q8', '-P', 'includes.asm', '-D', '_RED', '-I', REF, '-I', OUT, '-Wno-unmapped-char',
+    r = subprocess.run([RGB/'rgbasm', '-Q8', '-P', 'includes.asm', '-D', '_'+GAME.upper(), '-I', REF, '-I', OUT, '-Wno-unmapped-char',
                         '-o', OUT/(o.replace('/', '_')+'.o'), o+'.asm'], cwd=GEN, capture_output=True, text=True)
     return o, r.returncode, r.stderr
 
@@ -70,8 +71,8 @@ def main():
         with cf.ThreadPoolExecutor(4) as ex: res = list(ex.map(assemble, OBJS))
         err = ''.join(e for _, _, e in res); bad = any(rc for _, rc, _ in res)
         if not bad:
-            r = subprocess.run([RGB/'rgblink', '-w', '-l', ROOT/'src/layout.link', '-m', OUT/'pokered.map', '-n', OUT/'pokered.sym',
-                                '-o', OUT/'pokered.bin', '-p', '0xff'] + [OUT/(o.replace('/', '_')+'.o') for o in OBJS], capture_output=True, text=True)
+            r = subprocess.run([RGB/'rgblink', '-w', '-l', ROOT/'src/layout.link', '-m', OUT/f'poke{GAME}.map', '-n', OUT/f'poke{GAME}.sym',
+                                '-o', OUT/f'poke{GAME}.bin', '-p', '0xff'] + [OUT/(o.replace('/', '_')+'.o') for o in OBJS], capture_output=True, text=True)
             err += r.stderr; bad = r.returncode
         # jumps that grew out of range become JP
         far = set(re.findall(r'error: `JR` target must be.*?\n\s+at (\S+?)\((\d+)\)', err))
@@ -80,11 +81,11 @@ def main():
         print('jr -> jp:', len(far))
     if err.strip(): print(err.strip()[:4000])
     if bad: sys.exit(1)
-    rom = bytearray((OUT/'pokered.bin').read_bytes()); rom += b'\xff'*(0x100000-len(rom))
+    rom = bytearray((OUT/f'poke{GAME}.bin').read_bytes()); rom += b'\xff'*(0x100000-len(rom))
     assert len(rom) == 0x100000 and rom[0x7ff0:0x7ff8] == b'TMR SEGA', len(rom)
     s = (sum(rom[:0x7ff0]) + sum(rom[0x8000:])) & 0xffff
     rom[0x7ffa:0x7ffc] = s.to_bytes(2, 'little')
-    (OUT/'pokered.gg').write_bytes(rom)
-    print('ok', OUT/'pokered.gg')
+    (OUT/f'poke{GAME}.gg').write_bytes(rom)
+    print('ok', OUT/f'poke{GAME}.gg')
 
 if __name__ == '__main__': main()

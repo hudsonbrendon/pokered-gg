@@ -1,7 +1,7 @@
 """Closed-loop player on top of emu.Core: the same script plays the port and the original."""
 import sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
-from emu import Core, sheet, ROOT
+from emu import Core, sheet, ROOT, GAME
 STEP = dict(up=(0, -1), down=(0, 1), left=(-1, 0), right=(1, 0))
 
 class Player(Core):

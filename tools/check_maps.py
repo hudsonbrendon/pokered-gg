@@ -14,7 +14,7 @@ SEED = dict(gg=0xdf2f, gb=0xdf10) # a free byte
 
 def testrom(kind, still=True, step=0):
     """still = False only adds the hook of the main loop: the title screen needs random numbers"""
-    c = dict(gg=('build/pokered.gg', 'build/pokered.sym'), gb=('ref/pokered/pokered.gbc', 'ref/pokered/pokered.sym'))[kind]
+    c = dict(gg=(f'build/poke{GAME}.gg', f'build/poke{GAME}.sym'), gb=(f'ref/pokered/poke{GAME}.gbc', f'ref/pokered/poke{GAME}.sym'))[kind]
     rom = bytearray((ROOT/c[0]).read_bytes()); sym = {}
     for l in (ROOT/c[1]).read_text().split('\n'):
         m = re.match(r'(\w+):(\w+) (\S+)$', l)

@@ -1,6 +1,6 @@
 # pokered-gg
 
-Pokémon Red running natively on the Sega Game Gear. Not an emulator: the
+Pokémon Red and Blue running natively on the Sega Game Gear. Not an emulator: the
 [pret/pokered](https://github.com/pret/pokered) disassembly is translated to the Z80 and its video, sound, save and
 input code is replaced by code for the Game Gear.
 
@@ -10,9 +10,10 @@ not ask for one, and do not post one in the issues.
 
 ## What works
 
-It runs on a real Game Gear. Every scene from the opening to the credits was compared with the original in an emulator,
-but nobody has played it from start to finish yet. Maps, menus, battles, move animations, evolution, in-game trades,
-slots, fishing, surfing, Fly, the save file with its 12 boxes. In colour, with palettes chosen per tileset, Pokémon
+Red runs on a real Game Gear. Blue passes the same checks but has not been on the console yet. Every scene from the
+opening to the credits was compared with the original in an emulator, but nobody has played it from start to finish
+yet. Maps, menus, battles, move animations, evolution, in-game trades, slots, fishing, surfing, Fly, the save file with
+its 12 boxes. In colour, with palettes chosen per tileset, Pokémon
 and screen. The picture is 160x144 on both machines, so nothing is cut or scaled.
 
 What is different from the original:
@@ -46,7 +47,11 @@ PATH="$PWD/ref/rgbds:$PATH" make -C ref/pokered red
 python3 tools/build.py        # -> build/pokered.gg
 ```
 
+For Blue: `make blue` in `ref/pokered`, then `GAME=blue python3 tools/build.py` -> `build/pokeblue.gg`. The checks below take
+`GAME=blue` too.
+
 The SHA-1 of the ROM that was tested on the console is `ecfe8e3c00a3f403e4d69da301d2cd826a7d4092`.
+Blue gives `ce21c38982ae3ee402552d6f25ebd8970d54f5b7`.
 
 ## How it is made
 
