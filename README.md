@@ -2,7 +2,8 @@
 
 Pokémon Red and Blue running natively on the Sega Game Gear. Not an emulator: the
 [pret/pokered](https://github.com/pret/pokered) disassembly is translated to the Z80 and its video, sound, save and
-input code is replaced by code for the Game Gear.
+input code is replaced by code for the Game Gear. The other games have their own repositories:
+[Blue](https://github.com/hudsonbrendon/pokeblue-gg) and [Yellow](https://github.com/hudsonbrendon/pokeyellow-gg).
 
 **This repository contains no game data**: no ROM, graphics, text, music or maps. It holds the translator, the new
 code and the edits; the game itself comes from a pokered checkout that you provide. No ROM is distributed: please do
@@ -10,7 +11,7 @@ not ask for one, and do not post one in the issues.
 
 ## What works
 
-Red runs on a real Game Gear. Blue passes the same checks but has not been on the console yet. Every scene from the
+Red and Blue run on a real Game Gear. Every scene from the
 opening to the credits was compared with the original in an emulator, but nobody has played it from start to finish
 yet. Maps, menus, battles, move animations, evolution, in-game trades, slots, fishing, surfing, Fly, the save file with
 its 12 boxes. In colour, with palettes chosen per tileset, Pokémon
